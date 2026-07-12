@@ -6,7 +6,6 @@ function brandFooterLines() {
   lines.push(`🧠 Referral to: ${DOCTOR.name}${DOCTOR.credentials ? ` · ${DOCTOR.credentials}` : ''}`)
   if (DOCTOR.clinic) lines.push(`📍 ${DOCTOR.clinic}`)
   if (DOCTOR.phone) lines.push(`📞 ${DOCTOR.phone}`)
-  lines.push(`Generated via ${APP_NAME}`)
   return lines
 }
 
@@ -87,7 +86,7 @@ export function formatNurseReferral(data) {
   const referralDt = formatDateTime(data.referralDatetime)
 
   return `📋 NEUROLOGY REFERRAL
-─────────────────────
+─────────────────
 👤 PATIENT INFO
 ${name} | Age: ${age} | Sex: ${sex}
 Ward: ${ward}
@@ -113,7 +112,7 @@ export function formatReferral(data) {
   const lines = []
 
   lines.push('📋 NEUROLOGY REFERRAL')
-  lines.push('─────────────────────')
+  lines.push('─────────────────')
 
   lines.push('👤 PATIENT')
   lines.push(`${data.patientName || '[Patient Name]'} | ${data.age || '[Age]'}/${data.sex || '[Sex]'}`)
@@ -139,7 +138,6 @@ export function formatReferral(data) {
   lines.push('')
   lines.push('📊 VITAL SIGNS')
   lines.push(`BP: ${data.bpSys || '[SBP]'}/${data.bpDia || '[DBP]'} | HR: ${data.hr || '[HR]'} | RR: ${data.rr || '[RR]'} | Temp: ${data.temp || '[Temp]'}°C | O2: ${data.o2 || '[O2]'}%`)
-  lines.push(`GCS: ${data.gcs || '[GCS]'} (E${data.gcsE || '?'}V${data.gcsV || '?'}M${data.gcsM || '?'})`)
 
   lines.push('')
   lines.push('🔬 PHYSICAL EXAM')
@@ -147,6 +145,7 @@ export function formatReferral(data) {
 
   lines.push('')
   lines.push('🧠 NEURO EXAM')
+  lines.push(`GCS: ${data.gcs || '[GCS]'} (E${data.gcsE || '?'}V${data.gcsV || '?'}M${data.gcsM || '?'})`)
   lines.push(`Motor: RUE ${data.motorRUE ?? '[?]'}/5 | LUE ${data.motorLUE ?? '[?]'}/5 | RLE ${data.motorRLE ?? '[?]'}/5 | LLE ${data.motorLLE ?? '[?]'}/5`)
   if (data.sensory) lines.push(`Sensory: ${data.sensory}`)
   lines.push(`Pupils: R ${data.pupilRmm || '[?]'}mm ${data.pupilRreact || '[?]'} | L ${data.pupilLmm || '[?]'}mm ${data.pupilLreact || '[?]'}`)
@@ -191,10 +190,10 @@ export function formatUpdate(data) {
   lines.push('')
   lines.push('📊 VITAL SIGNS')
   lines.push(`BP: ${data.bpSys || '[SBP]'}/${data.bpDia || '[DBP]'} | HR: ${data.hr || '[HR]'} | RR: ${data.rr || '[RR]'} | Temp: ${data.temp || '[Temp]'}°C | O2: ${data.o2 || '[O2]'}%`)
-  lines.push(`GCS: ${data.gcs || '[GCS]'} (E${data.gcsE || '?'}V${data.gcsV || '?'}M${data.gcsM || '?'})`)
 
   lines.push('')
   lines.push('🧠 NEURO EXAM')
+  lines.push(`GCS: ${data.gcs || '[GCS]'} (E${data.gcsE || '?'}V${data.gcsV || '?'}M${data.gcsM || '?'})`)
   lines.push(`Motor: RUE ${data.motorRUE ?? '[?]'}/5 | LUE ${data.motorLUE ?? '[?]'}/5 | RLE ${data.motorRLE ?? '[?]'}/5 | LLE ${data.motorLLE ?? '[?]'}/5`)
   if (data.sensory) lines.push(`Sensory: ${data.sensory}`)
   lines.push(`Pupils: R ${data.pupilRmm || '[?]'}mm ${data.pupilRreact || '[?]'} | L ${data.pupilLmm || '[?]'}mm ${data.pupilLreact || '[?]'}`)
